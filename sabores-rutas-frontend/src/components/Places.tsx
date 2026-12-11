@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import { cop } from '../services/presentation';
 import { useData } from '../services/useData';
 import { useState, type FormEvent } from 'react';
@@ -7,6 +8,7 @@ import { CategoryFilter } from './CategoryFilter';
 import { DataState, Title } from './DataState';
 import { PlaceCard } from './PlaceCard';
 import { CatalogImage } from './CatalogImage';
+import { dishImage, placeImage } from '../services/catalogImages';
 
 export function Places({ featured = false }: { featured?: boolean }) {
   const [category, setCategory] = useState<number | null>(null);
@@ -19,7 +21,7 @@ export function Places({ featured = false }: { featured?: boolean }) {
   const places = useData<Establecimiento[]>(`/establecimientos?${params}`);
 
   return <>
-    {featured ? <div id="lugares" className="section-heading"><h2>Sabores y lugares para descubrir</h2><a href="/establecimientos">Ver todos</a></div>
+    {featured ? <div id="lugares" className="section-heading"><h2>Sabores y lugares para descubrir</h2><Link to="/establecimientos">Ver todos</Link></div>
       : <Title title="Establecimientos" description="Cafés de origen, cocina local y miradores en Santuario." image="ruta-sabores-tradicionales-de-santuario" />}
     <DataState query={categories}>{(items) => items.length ? <CategoryFilter categorias={items} categoriaSeleccionada={category}
       onSelectCategoria={(value) => { setCategory(value); setPage(1); }} /> : <p className="status">Aún no hay categorías.</p>}</DataState>
@@ -65,17 +67,17 @@ export function PlaceDetail({ id, user, menuOnly }: { id: string; user?: Usuario
   }
 
   return <DataState query={place}>{(item) => <>
-    <a href="/establecimientos">← Establecimientos</a>
+    <Link to="/establecimientos">← Establecimientos</Link>
     <div className="detail surface">
-      <CatalogImage src={item.imagen_portada} eager />
+      <CatalogImage src={item.imagen_portada} catalogSrc={placeImage(item.nombre)} />
       <div><h1>{item.nombre}</h1><p>{item.descripcion}</p><p>{item.direccion}</p>
         {Number(item.valoracion_prom) > 0 && <p>★ {item.valoracion_prom} de 5</p>}
-        <a className="button" href={`/reservas?lugar=${item.id}`}>Reservar</a>
+        <Link className="button" to={`/reservas?lugar=${item.id}`}>Reservar</Link>
       </div>
     </div>
     <section id="menu"><h2>Menú</h2>
       {item.menu.length ? <div className="places-grid">{item.menu.map((plato) => <article className="surface food-card" key={plato.id}>
-        <CatalogImage src={plato.imagen_url} />
+        <CatalogImage src={plato.imagen_url} catalogSrc={dishImage(item.nombre, plato.nombre_plato)} />
         <h3>{plato.nombre_plato}</h3><p>{plato.descripcion}</p><strong>{cop.format(Number(plato.precio))}</strong>
         {plato.alergenos && <p>Alérgenos: {plato.alergenos}</p>}
       </article>)}</div> : <p className="status">Este establecimiento aún no tiene platos disponibles.</p>}
@@ -91,12 +93,12 @@ export function PlaceDetail({ id, user, menuOnly }: { id: string; user?: Usuario
         <label>Calificación<select name="calificacion" defaultValue={propia?.calificacion ?? 5}>{[5, 4, 3, 2, 1].map((rating) => <option key={rating}>{rating}</option>)}</select></label>
         <label>Comentario<textarea name="comentario" defaultValue={propia?.comentario ?? ''} /></label>
         <div className="actions">
-          <button disabled={busy}>{busy ? 'Guardando…' : propia ? 'Guardar cambios' : 'Publicar reseña'}</button>
-          {propia && <button type="button" className="secondary" disabled={busy} onClick={() => {
+          <button aria-busy={busy} disabled={busy}>{busy ? 'Guardando…' : propia ? 'Guardar cambios' : 'Publicar reseña'}</button>
+          {propia && <button type="button" className="danger" disabled={busy} onClick={() => {
             if (window.confirm('¿Eliminar tu reseña?')) void changeReview('DELETE');
           }}>Eliminar reseña</button>}
         </div>
-      </form> : <p><a href="/login">Inicia sesión</a> para dejar una reseña.</p>}
+      </form> : <p><Link to="/login">Inicia sesión</Link> para dejar una reseña.</p>}
       {feedback && <p className={feedback.error ? 'status error' : 'status'} role={feedback.error ? 'alert' : 'status'}>{feedback.text}</p>}
     </section>}
   </>}</DataState>;

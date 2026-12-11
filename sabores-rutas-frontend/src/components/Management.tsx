@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import { cop } from '../services/presentation';
 import { useData } from '../services/useData';
 import { useState, type FormEvent, type ReactNode } from 'react';
@@ -30,7 +31,7 @@ function Editor({ path, method, children, done, label }: {
   return <form className="surface form" onSubmit={submit}>
     {children}
     {error && <p className="error" role="alert">{error}</p>}
-    <button disabled={busy}>{busy ? 'Guardando…' : label}</button>
+    <button aria-busy={busy} disabled={busy}>{busy ? 'Guardando…' : label}</button>
   </form>;
 }
 
@@ -72,7 +73,7 @@ export default function Management({ user, admin }: { user?: Usuario; admin: boo
   const item = places.data?.find((place) => String(place.id) === selected);
   return <>
     <Title title={admin ? 'Administración' : 'Panel de propietario'} image="ruta-sabores-tradicionales-de-santuario" />
-    {!allowed ? <p className="status">{user ? 'Tu cuenta no tiene acceso a este panel.' : <a href="/login">Inicia sesión para acceder</a>}</p> :
+    {!allowed ? <p className="status">{user ? 'Tu cuenta no tiene acceso a este panel.' : <Link to="/login">Inicia sesión para acceder</Link>}</p> :
       <DataState query={categories}>{(options) => <>
         {notice && <p className="status" role="status">{notice}</p>}
         <details className="surface"><summary>Nuevo establecimiento</summary>
@@ -121,7 +122,7 @@ function ManagePlace({ item, categories, reload }: {
   }
 
   return <>
-    <div className="section-heading"><h2>{item.nombre}</h2><a href={path}>Ver página pública</a></div>
+    <div className="section-heading"><h2>{item.nombre}</h2><Link to={path}>Ver página pública</Link></div>
     {feedback && <p className={feedback.error ? 'status error' : 'status'} role={feedback.error ? 'alert' : 'status'}>{feedback.text}</p>}
     <details className="surface"><summary>Editar establecimiento</summary>
       <Editor path={path} method="PUT" label="Guardar establecimiento" done={() => reload()}><PlaceFields item={item} categories={categories} /></Editor>
@@ -134,7 +135,7 @@ function ManagePlace({ item, categories, reload }: {
         const result = await api<{ data: { url: string; qr: string } }>(`${path}/qr`);
         setQr(result.data);
       }, 'Código QR generado.')}>Generar código QR</button></div>
-      {qr && <a href={qr.url}><img width="160" height="160" src={qr.qr} alt="Código QR del menú" /></a>}
+      {qr && <Link to={`/menu/${item.id}`}><img width="160" height="160" src={qr.qr} alt="Código QR del menú" /></Link>}
       <Editor path="/menu/plato" method="POST" label="Agregar plato" done={() => {
         setFeedback({ text: 'Plato creado.' }); menu.reload();
       }}>

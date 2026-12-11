@@ -9,6 +9,9 @@ const resumenParada = `LEFT JOIN LATERAL (
   ORDER BY (NULLIF(e.imagen_portada, '') IS NULL), p.orden, p.id LIMIT 1
 ) parada ON TRUE`;
 
+// La consulta sigue funcionando mientras una base anterior recibe la migración.
+const imagenPortada = "to_jsonb(r)->>'imagen_portada' AS imagen_portada";
+
 const createRoute = async (req, res, next) => {
   const client = await pool.connect();
   try {
@@ -52,7 +55,8 @@ const createRoute = async (req, res, next) => {
 const getMisRutas = async (req, res, next) => {
   try {
     const result = await pool.query(
-      `SELECT r.*, parada.* FROM rutas r ${resumenParada}
+      `SELECT r.id, r.usuario_id, r.nombre, r.descripcion, r.token_publico, r.es_publica, r.fecha_creacion,
+              ${imagenPortada}, parada.* FROM rutas r ${resumenParada}
        WHERE r.usuario_id = $1 ORDER BY r.fecha_creacion DESC`,
       [req.user.id]
     );
@@ -64,7 +68,7 @@ const getMisRutas = async (req, res, next) => {
 
 const getRutasPublicas = async (req, res) => {
   const result = await pool.query(
-    `SELECT r.id, r.nombre, r.descripcion, r.token_publico, r.fecha_creacion, r.imagen_portada, parada.*,
+    `SELECT r.id, r.nombre, r.descripcion, r.token_publico, r.fecha_creacion, ${imagenPortada}, parada.*,
             (SELECT COUNT(*) FROM ruta_paradas WHERE ruta_id = r.id) AS total_paradas
      FROM rutas r ${resumenParada} WHERE r.es_publica = TRUE ORDER BY r.fecha_creacion DESC, r.id DESC`
   );
@@ -74,7 +78,7 @@ const getRutasPublicas = async (req, res) => {
 const getRutaPublica = async (req, res, next) => {
   try {
     const rutaResult = await pool.query(
-      `SELECT r.id, r.nombre, r.descripcion, r.fecha_creacion, r.imagen_portada, parada.*
+      `SELECT r.id, r.nombre, r.descripcion, r.fecha_creacion, ${imagenPortada}, parada.*
        FROM rutas r ${resumenParada} WHERE r.token_publico = $1 AND r.es_publica = TRUE`,
       [req.params.token]
     );

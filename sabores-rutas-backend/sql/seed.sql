@@ -39,55 +39,55 @@ INSERT INTO usuarios (id, nombre, email, password_hash, rol, telefono, acepta_po
 -- Las coordenadas urbanas son orientativas, excepto las documentadas en créditos.
 -- La coordenada del PNN representa el parque, sin indicar un acceso.
 INSERT INTO establecimientos (id, propietario_id, categoria_id, nombre, descripcion, direccion, latitud, longitud, precio_promedio, valoracion_prom, imagen_portada) VALUES
-  (1, 2, 1, 'Restaurante El Deleite de Santuario', 'Especialidad en comida típica tradicional y sazón santuareña.', 'Cra. 5 #5-15, tercer piso (dirección publicada, confirmar si hubo traslado)', 5.07430000, -75.96410000, 28000.00, 0.00, '/img/pendiente-lugar-restaurante-el-deleite-de-santuario.png'),
-  (2, 2, 2, 'Ancestral Café y Helado', 'Café especial de origen de alta montaña con helados y repostería artesanal.', 'Carrera 6 # 6-39', 5.07480000, -75.96380000, 10000.00, 0.00, '/img/pendiente-lugar-ancestral-cafe-y-helado.png'),
-  (3, NULL, 1, 'Restaurante Tatamá', 'Comida tradicional y platos típicos de la región cafetero-andina.', 'Calle 6 # 6-1', 5.07450000, -75.96450000, 25000.00, 0.00, '/img/pendiente-lugar-restaurante-tatama.png'),
-  (4, NULL, 4, 'Bella Vista Mirador', 'Mirador urbano registrado en Santuario.', 'Carrera 5 # 5-05', 5.07430, -75.96410, 0.00, 0.00, '/img/pendiente-lugar-bella-vista-mirador.png'),
-  (5, NULL, 5, 'Parque Principal de Santuario', 'Punto histórico de encuentro, eventos e interés cultural frente a la alcaldía.', 'Calle 7 con Carrera 6, centro', 5.07361, -75.96281, 0.00, 0.00, '/img/pendiente-lugar-parque-principal-de-santuario.png'),
-  (6, 4, 5, 'Hotel Santuario Plaza', 'Alojamiento confort con estilo colonial frente a la plaza principal.', 'Carrera 5 # 6-22', 5.07460000, -75.96400000, 90000.00, 0.00, '/img/pendiente-lugar-hotel-santuario-plaza.png'),
-  (7, NULL, 3, 'Panadería Servi Pan', 'Panadería del casco urbano. El producto y el precio son datos de demostración.', 'Cra. 5 #6-24', 5.0744, -75.964, 3500.00, 0.00, '/img/pendiente-lugar-panaderia-servi-pan.png'),
-  (8, NULL, 3, 'Panadería El Cafetal', 'Panadería del casco urbano. El producto y el precio son datos de demostración.', 'Calle 6 #5-41', 5.0741, -75.9639, 5000.00, 0.00, '/img/pendiente-lugar-panaderia-el-cafetal.png'),
-  (9, NULL, 6, 'Centro de Visitantes Planes de San Rafael', 'Centro de visitantes del distrito de manejo integrado. Bosque andino en la zona de amortiguación del PNN Tatamá. Consulta con CARDER las condiciones de visita.', 'Vereda Planes de San Rafael', 5.12538, -76.00188, 0.00, 0.00, '/img/pendiente-lugar-centro-de-visitantes-planes-de-san-rafael.png'),
-  (10, NULL, 6, 'Parque Nacional Natural Tatamá', 'Área protegida con bosque andino y páramo. El sector de Planes de San Rafael es una referencia histórica de acceso. Consulta con Parques Nacionales los sectores y senderos habilitados antes de ir.', 'Sector de Santuario. Sede administrativa: barrio La Palma, sector Las Galias', 5.1, -76.15, 0.00, 0.00, '/img/lugar-parque-nacional-natural-tatama.jpg'),
-  (11, NULL, 2, 'Tienda del Café Asocafé Tatamá', 'Tienda de la asociación de caficultores de Santuario. La asociación comercializa su café tostado Perla Dorada. Precios de demostración.', 'Calle 7 #9-34, barrio Centro', 5.07472, -75.96444, 9000.00, 0.00, '/img/pendiente-lugar-tienda-del-cafe-asocafe-tatama.png');
+  (1, 2, 1, 'Restaurante El Deleite de Santuario', 'Especialidad en comida típica tradicional y sazón santuareña.', 'Cra. 5 #5-15, tercer piso (dirección publicada, confirmar si hubo traslado)', 5.07430000, -75.96410000, 28000.00, 0.00, '/img/ilustrativa-lugar-restaurante-el-deleite-de-santuario.webp'),
+  (2, 2, 2, 'Ancestral Café y Helado', 'Café especial de origen de alta montaña con helados y repostería artesanal.', 'Carrera 6 # 6-39', 5.07480000, -75.96380000, 10000.00, 0.00, '/img/ilustrativa-lugar-ancestral-cafe-y-helado-con-reposteria.webp'),
+  (3, NULL, 1, 'Restaurante Tatamá', 'Comida tradicional y platos típicos de la región cafetero-andina.', 'Calle 6 # 6-1', 5.07450000, -75.96450000, 25000.00, 0.00, '/img/ilustrativa-lugar-restaurante-tatama.webp'),
+  (4, NULL, 4, 'Bella Vista Mirador', 'Mirador urbano registrado en Santuario.', 'Carrera 5 # 5-05', 5.07430, -75.96410, 0.00, 0.00, '/img/ilustrativa-bella-vista-mirador.webp'),
+  (5, NULL, 5, 'Parque Principal de Santuario', 'Punto histórico de encuentro, eventos e interés cultural frente a la alcaldía.', 'Calle 7 con Carrera 6, centro', 5.07361, -75.96281, 0.00, 0.00, '/img/ilustrativa-parque-principal-de-santuario.webp'),
+  (6, 4, 5, 'Hotel Santuario Plaza', 'Alojamiento confort con estilo colonial frente a la plaza principal.', 'Carrera 5 # 6-22', 5.07460000, -75.96400000, 90000.00, 0.00, '/img/ilustrativa-hotel-santuario-plaza-habitacion-colonial.webp'),
+  (7, NULL, 3, 'Panadería Servi Pan', 'Panadería del casco urbano. El producto y el precio son datos de demostración.', 'Cra. 5 #6-24', 5.0744, -75.964, 3500.00, 0.00, '/img/ilustrativa-lugar-panaderia-servi-pan.webp'),
+  (8, NULL, 3, 'Panadería El Cafetal', 'Panadería del casco urbano. El producto y el precio son datos de demostración.', 'Calle 6 #5-41', 5.0741, -75.9639, 5000.00, 0.00, '/img/ilustrativa-lugar-panaderia-el-cafetal.webp'),
+  (9, NULL, 6, 'Centro de Visitantes Planes de San Rafael', 'Centro de visitantes del distrito de manejo integrado. Bosque andino en la zona de amortiguación del PNN Tatamá. Consulta con CARDER las condiciones de visita.', 'Vereda Planes de San Rafael', 5.12538, -76.00188, 0.00, 0.00, '/img/ilustrativa-centro-visitantes-planes-san-rafael.webp'),
+  (10, NULL, 6, 'Parque Nacional Natural Tatamá', 'Área protegida con bosque andino y páramo. El sector de Planes de San Rafael es una referencia histórica de acceso. Consulta con Parques Nacionales los sectores y senderos habilitados antes de ir.', 'Sector de Santuario. Sede administrativa: barrio La Palma, sector Las Galias', 5.1, -76.15, 0.00, 0.00, '/img/lugar-parque-nacional-natural-tatama.webp'),
+  (11, NULL, 2, 'Tienda del Café Asocafé Tatamá', 'Tienda de la asociación de caficultores de Santuario. La asociación comercializa su café tostado Perla Dorada. Precios de demostración.', 'Calle 7 #9-34, barrio Centro', 5.07472, -75.96444, 9000.00, 0.00, '/img/ilustrativa-lugar-tienda-del-cafe-asocafe-tatama.webp');
 
 -- 5. Menú / Platos
 INSERT INTO menu_platos (id, establecimiento_id, nombre_plato, descripcion, precio, alergenos, disponible, imagen_url) VALUES
-  (1, 1, 'Bandeja Paisa Tradicional', 'Incluye frijoles, chicharrón, carne molida, huevo, plátano y arepa.', 30000.00, 'Ninguno', TRUE, '/img/plato-bandeja-paisa-tradicional.jpg'),
-  (2, 1, 'Sopa de Sancocho Trifásico', 'Acompañado de arroz y ensalada.', 18000.00, NULL, TRUE, '/img/plato-sopa-de-sancocho-trifasico.jpg'),
-  (3, 1, 'Trucha a la Plancha', 'Servida con patacón y ensalada fresca.', 26000.00, 'Pescado', TRUE, '/img/plato-trucha-a-la-plancha.jpg'),
-  (4, 1, 'Mondongo Santuareño', 'Sopa tradicional de callo con verdura y aguacate.', 20000.00, NULL, TRUE, '/img/plato-mondongo-santuareno.jpg'),
-  (5, 1, 'Lomo de Cerdo en Salsa de Mora', 'Acompañado de papa criolla frita.', 27000.00, NULL, TRUE, '/img/pendiente-plato-lomo-de-cerdo-en-salsa-de-mora.png'),
-  (6, 2, 'Espresso de Origen', 'Extracción de café con notas de chocolate y caramelo.', 5000.00, NULL, TRUE, '/img/plato-espresso-de-origen.jpg'),
-  (7, 2, 'Cappuccino Cremoso', 'Con leche vaporizada y canela.', 7500.00, 'Lácteos', TRUE, '/img/plato-cappuccino-cremoso.jpg'),
-  (8, 2, 'Torta Artesanal de Café', 'Acompañada de helado de vainilla.', 8500.00, 'Lácteos, gluten', TRUE, '/img/plato-torta-artesanal-de-cafe.jpg'),
-  (9, 2, 'Granizado de Café Especial', 'Bebida fría refrescante con crema batida.', 9000.00, 'Lácteos', TRUE, '/img/pendiente-plato-granizado-de-cafe-especial.png'),
-  (10, 2, 'Cold Brew Artesanal', 'Infusión en frío durante 18 horas.', 8000.00, NULL, TRUE, '/img/plato-cold-brew-artesanal.jpg'),
-  (11, 2, 'Waffle con Frutos Rojos', 'Waffle crujiente con miel orgánica.', 12000.00, 'Lácteos, gluten', TRUE, '/img/plato-waffle-con-frutos-rojos.jpg'),
-  (12, 3, 'Pan de Bono Tradicional', 'Recién horneado con queso campesino.', 2500.00, 'Lácteos, gluten', TRUE, '/img/plato-pan-de-bono-tradicional.jpg'),
-  (13, 3, 'Fiambre Santuareño', 'Plato típico envuelto en hoja de plátano con pollo, cerdo y huevo.', 22000.00, NULL, TRUE, '/img/pendiente-plato-fiambre-santuareno.png'),
-  (14, 3, 'Sudado de Muchacho', 'Carne tierna en salsa criolla con yuca y papa.', 24000.00, NULL, TRUE, '/img/pendiente-plato-sudado-de-muchacho.png'),
-  (15, 3, 'Caldo de Costilla', 'Ideal para el desayuno con arepa de chócolo.', 14000.00, NULL, TRUE, '/img/plato-caldo-de-costilla.jpg'),
-  (16, 3, 'Arepa con Todo', 'Queso, carne desmechada, pollo y chicharrón.', 16000.00, 'Lácteos', TRUE, '/img/pendiente-plato-arepa-con-todo.png'),
-  (17, 3, 'Chorizo Santuareño Artesanal', 'Servido con arepa y limón.', 9000.00, NULL, TRUE, '/img/plato-chorizo-santuareno-artesanal.jpg'),
-  (18, 6, 'Desayuno Campesino', 'Huevos al gusto, arepa con queso, chocolate caliente y fruta.', 15000.00, 'Lácteos', TRUE, '/img/pendiente-plato-desayuno-campesino.png'),
-  (19, 6, 'Cena Gourmet Colonial', 'Corte de carne madurada con ensalada de la casa.', 45000.00, NULL, TRUE, '/img/pendiente-plato-cena-gourmet-colonial.png'),
-  (20, 6, 'Coctel de Bienvenida Tatamá', 'Bebida artesanal a base de licor local y frutas.', 18000.00, NULL, TRUE, '/img/pendiente-plato-coctel-de-bienvenida-tatama.png'),
-  (21, 1, 'Churrasco 300g', 'A la parrilla con chimichurri casero.', 35000.00, NULL, TRUE, '/img/plato-churrasco-300g.jpg'),
-  (22, 1, 'Pechuga a la Plancha', 'Acompañada de papas a la francesa.', 22000.00, NULL, TRUE, '/img/plato-pechuga-a-la-plancha.jpg'),
-  (23, 2, 'Latte Macchiato', 'Capas de leche caliente, espresso y espuma.', 8000.00, 'Lácteos', TRUE, '/img/plato-latte-macchiato.jpg'),
-  (24, 2, 'Cheesecake de Maracuyá', 'Postre artesanal frío.', 9500.00, 'Lácteos, gluten', TRUE, '/img/plato-cheesecake-de-maracuya.jpg'),
-  (25, 3, 'Ajiaco Santafereño', 'Con pollo, mazorca, crema de leche y alcaparras.', 23000.00, 'Lácteos', TRUE, '/img/plato-ajiaco-santafereno.jpg'),
-  (26, 3, 'Sobrebarriga en Salsa', 'Acompañada de arroz y plátano maduro.', 26000.00, NULL, TRUE, '/img/pendiente-plato-sobrebarriga-en-salsa.png'),
-  (27, 6, 'Noche Romántica - Vino & Quesos', 'Tabla de quesos madurados y botella de vino.', 85000.00, 'Lácteos', TRUE, '/img/plato-noche-romantica-vino-quesos.jpg'),
-  (28, 2, 'Té Verde con Jengibre y Limón', 'Bebida caliente digestiva.', 6000.00, NULL, TRUE, '/img/pendiente-plato-te-verde-con-jengibre-y-limon.png'),
-  (29, 1, 'Costillas BBQ', 'Bañadas en salsa dulce de la casa.', 32000.00, NULL, TRUE, '/img/plato-costillas-bbq.jpg'),
-  (30, 3, 'Picada Familiar para 4', 'Chorizo, chicharrón, carne, papa criolla y arepitas.', 65000.00, NULL, TRUE, '/img/pendiente-plato-picada-familiar-para-4.png'),
-  (31, 2, 'Muffin de Arándanos', 'Horneado diariamente.', 6500.00, 'Lácteos, gluten', TRUE, '/img/plato-muffin-de-arandanos.jpg'),
-  (32, 7, 'Buñuelo Colombiano', 'Producto de demostración de masa de queso, frito.', 3500.00, 'Lácteos', TRUE, '/img/plato-bunuelo-colombiano.jpg'),
-  (33, 8, 'Pan Aliñado', 'Producto de demostración de pan suave para acompañar el desayuno.', 5000.00, 'Gluten', TRUE, '/img/pendiente-plato-pan-alinado.png'),
-  (34, 11, 'Café Tostado Perla Dorada', 'Café de la asociación. Presentación en grano y precio de demostración.', 28000.00, NULL, TRUE, '/img/plato-cafe-tostado-perla-dorada.jpg'),
-  (35, 11, 'Tinto de Origen', 'Bebida de demostración preparada con café negro.', 4500.00, NULL, TRUE, '/img/pendiente-plato-tinto-de-origen.png');
+  (1, 1, 'Bandeja Paisa Tradicional', 'Incluye frijoles, chicharrón, carne molida, huevo, plátano y arepa.', 30000.00, 'Ninguno', TRUE, '/img/plato-bandeja-paisa-tradicional.webp'),
+  (2, 1, 'Sopa de Sancocho Trifásico', 'Acompañado de arroz y ensalada.', 18000.00, NULL, TRUE, '/img/ilustrativa-sopa-de-sancocho-trifasico.webp'),
+  (3, 1, 'Trucha a la Plancha', 'Servida con patacón y ensalada fresca.', 26000.00, 'Pescado', TRUE, '/img/ilustrativa-trucha-a-la-plancha.webp'),
+  (4, 1, 'Mondongo Santuareño', 'Sopa tradicional de callo con verdura y aguacate.', 20000.00, NULL, TRUE, '/img/ilustrativa-mondongo-santuareno.webp'),
+  (5, 1, 'Lomo de Cerdo en Salsa de Mora', 'Acompañado de papa criolla frita.', 27000.00, NULL, TRUE, '/img/ilustrativa-lomo-de-cerdo-en-salsa-de-mora.webp'),
+  (6, 2, 'Espresso de Origen', 'Extracción de café con notas de chocolate y caramelo.', 5000.00, NULL, TRUE, '/img/plato-espresso-de-origen.webp'),
+  (7, 2, 'Cappuccino Cremoso', 'Con leche vaporizada y canela.', 7500.00, 'Lácteos', TRUE, '/img/ilustrativa-cappuccino-cremoso.webp'),
+  (8, 2, 'Torta Artesanal de Café', 'Acompañada de helado de vainilla.', 8500.00, 'Lácteos, gluten', TRUE, '/img/ilustrativa-torta-artesanal-de-cafe.webp'),
+  (9, 2, 'Granizado de Café Especial', 'Bebida fría refrescante con crema batida.', 9000.00, 'Lácteos', TRUE, '/img/ilustrativa-granizado-de-cafe-especial.webp'),
+  (10, 2, 'Cold Brew Artesanal', 'Infusión en frío durante 18 horas.', 8000.00, NULL, TRUE, '/img/plato-cold-brew-artesanal.webp'),
+  (11, 2, 'Waffle con Frutos Rojos', 'Waffle crujiente con miel orgánica.', 12000.00, 'Lácteos, gluten', TRUE, '/img/ilustrativa-waffle-con-frutos-rojos.webp'),
+  (12, 3, 'Pan de Bono Tradicional', 'Recién horneado con queso campesino.', 2500.00, 'Lácteos, gluten', TRUE, '/img/ilustrativa-pan-de-bono-tradicional.webp'),
+  (13, 3, 'Fiambre Santuareño', 'Plato típico envuelto en hoja de plátano con pollo, cerdo y huevo.', 22000.00, NULL, TRUE, '/img/ilustrativa-fiambre-santuareno.webp'),
+  (14, 3, 'Sudado de Muchacho', 'Carne tierna en salsa criolla con yuca y papa.', 24000.00, NULL, TRUE, '/img/ilustrativa-sudado-de-muchacho.webp'),
+  (15, 3, 'Caldo de Costilla', 'Ideal para el desayuno con arepa de chócolo.', 14000.00, NULL, TRUE, '/img/plato-caldo-de-costilla.webp'),
+  (16, 3, 'Arepa con Todo', 'Queso, carne desmechada, pollo y chicharrón.', 16000.00, 'Lácteos', TRUE, '/img/ilustrativa-arepa-con-todo.webp'),
+  (17, 3, 'Chorizo Santuareño Artesanal', 'Servido con arepa y limón.', 9000.00, NULL, TRUE, '/img/ilustrativa-chorizo-santuareno-artesanal.webp'),
+  (18, 6, 'Desayuno Campesino', 'Huevos al gusto, arepa con queso, chocolate caliente y fruta.', 15000.00, 'Lácteos', TRUE, '/img/ilustrativa-desayuno-campesino.webp'),
+  (19, 6, 'Cena Gourmet Colonial', 'Corte de carne madurada con ensalada de la casa.', 45000.00, NULL, TRUE, '/img/ilustrativa-cena-gourmet-colonial.webp'),
+  (20, 6, 'Coctel de Bienvenida Tatamá', 'Bebida artesanal a base de licor local y frutas.', 18000.00, NULL, TRUE, '/img/ilustrativa-coctel-de-bienvenida-tatama.webp'),
+  (21, 1, 'Churrasco 300g', 'A la parrilla con chimichurri casero.', 35000.00, NULL, TRUE, '/img/plato-churrasco-300g.webp'),
+  (22, 1, 'Pechuga a la Plancha', 'Acompañada de papas a la francesa.', 22000.00, NULL, TRUE, '/img/ilustrativa-pechuga-a-la-plancha.webp'),
+  (23, 2, 'Latte Macchiato', 'Capas de leche caliente, espresso y espuma.', 8000.00, 'Lácteos', TRUE, '/img/plato-latte-macchiato.webp'),
+  (24, 2, 'Cheesecake de Maracuyá', 'Postre artesanal frío.', 9500.00, 'Lácteos, gluten', TRUE, '/img/plato-cheesecake-de-maracuya.webp'),
+  (25, 3, 'Ajiaco Santafereño', 'Con pollo, mazorca, crema de leche y alcaparras.', 23000.00, 'Lácteos', TRUE, '/img/ilustrativa-ajiaco-santafereno.webp'),
+  (26, 3, 'Sobrebarriga en Salsa', 'Acompañada de arroz y plátano maduro.', 26000.00, NULL, TRUE, '/img/ilustrativa-sobrebarriga-en-salsa.webp'),
+  (27, 6, 'Noche Romántica - Vino & Quesos', 'Tabla de quesos madurados y botella de vino.', 85000.00, 'Lácteos', TRUE, '/img/ilustrativa-noche-romantica-vino-quesos.webp'),
+  (28, 2, 'Té Verde con Jengibre y Limón', 'Bebida caliente digestiva.', 6000.00, NULL, TRUE, '/img/ilustrativa-te-verde-con-jengibre-y-limon.webp'),
+  (29, 1, 'Costillas BBQ', 'Bañadas en salsa dulce de la casa.', 32000.00, NULL, TRUE, '/img/plato-costillas-bbq.webp'),
+  (30, 3, 'Picada Familiar para 4', 'Chorizo, chicharrón, carne, papa criolla y arepitas.', 65000.00, NULL, TRUE, '/img/ilustrativa-picada-familiar-para-4.webp'),
+  (31, 2, 'Muffin de Arándanos', 'Horneado diariamente.', 6500.00, 'Lácteos, gluten', TRUE, '/img/plato-muffin-de-arandanos.webp'),
+  (32, 7, 'Buñuelo Colombiano', 'Producto de demostración de masa de queso, frito.', 3500.00, 'Lácteos', TRUE, '/img/plato-bunuelo-colombiano.webp'),
+  (33, 8, 'Pan Aliñado', 'Producto de demostración de pan suave para acompañar el desayuno.', 5000.00, 'Gluten', TRUE, '/img/ilustrativa-pan-alinado.webp'),
+  (34, 11, 'Café Tostado Perla Dorada', 'Café de la asociación. Presentación en grano y precio de demostración.', 28000.00, NULL, TRUE, '/img/plato-cafe-tostado-perla-dorada.webp'),
+  (35, 11, 'Tinto de Origen', 'Bebida de demostración preparada con café negro.', 4500.00, NULL, TRUE, '/img/plato-tinto-de-origen.webp');
 
 -- 6. Relación Establecimientos - Etiquetas
 INSERT INTO establecimiento_etiquetas (establecimiento_id, etiqueta_id) VALUES
@@ -188,8 +188,8 @@ INSERT INTO reservas (usuario_id, establecimiento_id, fecha_reserva, personas, e
 
 -- 9. Rutas Turísticas / Gastronómicas
 INSERT INTO rutas (id, usuario_id, nombre, descripcion, token_publico, es_publica, fecha_creacion, imagen_portada) VALUES
-  (1, 3, 'Ruta del Café y la Vista Tatamá', 'Recorrido por el parque principal, Ancestral Café y Bella Vista Mirador.', 'a1b2c3d4-e5f6-7a8b-9c0d-1e2f3a4b5c6d', TRUE, '2026-10-01 10:00:00', '/img/pendiente-ruta-ruta-del-cafe-y-la-vista-tatama.png'),
-  (2, 5, 'Sabores Tradicionales de Santuario', 'Recorrido gastronómico enfocado en los platos típicos y la sazón local del municipio.', 'f6e5d4c3-b2a1-0987-6543-21fedcba0987', TRUE, '2026-10-02 11:30:00', '/img/ruta-sabores-tradicionales-de-santuario.jpg');
+  (1, 3, 'Ruta del Café y la Vista Tatamá', 'Recorrido por el parque principal, Ancestral Café y Bella Vista Mirador.', 'a1b2c3d4-e5f6-7a8b-9c0d-1e2f3a4b5c6d', TRUE, '2026-10-01 10:00:00', '/img/ilustrativa-ruta-cafe-y-vista-tatama.webp'),
+  (2, 5, 'Sabores Tradicionales de Santuario', 'Recorrido gastronómico enfocado en los platos típicos y la sazón local del municipio.', 'f6e5d4c3-b2a1-0987-6543-21fedcba0987', TRUE, '2026-10-02 11:30:00', '/img/ilustrativa-ruta-sabores-tradicionales.webp');
 
 -- 10. Paradas de Rutas
 INSERT INTO ruta_paradas (ruta_id, establecimiento_id, orden, nota) VALUES

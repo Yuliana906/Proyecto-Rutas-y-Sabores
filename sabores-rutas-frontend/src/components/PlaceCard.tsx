@@ -1,6 +1,8 @@
+import { Link } from 'react-router-dom';
 import type { Establecimiento } from '../types';
 
 import { CatalogImage } from './CatalogImage';
+import { placeImage } from '../services/catalogImages';
 
 interface PlaceCardProps {
   place: Establecimiento;
@@ -15,7 +17,7 @@ export const PlaceCard = ({ place }: PlaceCardProps) => {
   return (
     <article className="place-card">
       <div className="card-thumb">
-        <CatalogImage src={place.imagen_portada} className="card-img" />
+        <CatalogImage src={place.imagen_portada} catalogSrc={placeImage(place.nombre)} className="card-img" />
         <span className="price-badge">{formatoPrecio}</span>
       </div>
 
@@ -25,10 +27,9 @@ export const PlaceCard = ({ place }: PlaceCardProps) => {
 
         <div className="card-footer">
           <div className="address-tag">
-            <span>📍</span>
             <span>{place.direccion}</span>
           </div>
-          <a href={`/establecimientos/${place.id}`}>Ver lugar</a>
+          <Link className="button secondary" to={`/establecimientos/${place.id}`}>Ver lugar</Link>
         </div>
       </div>
     </article>

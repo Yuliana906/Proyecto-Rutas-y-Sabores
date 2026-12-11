@@ -1,8 +1,11 @@
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useState, type FormEvent } from 'react';
 import { api } from '../services/api';
 import { Title } from './DataState';
 
-export default function Session({ registro }: { registro: boolean }) {
+export default function Session({ registro, onAuthenticated }: { registro: boolean; onAuthenticated: (token: string) => void }) {
+  const navigate = useNavigate();
+  const { state } = useLocation();
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
 
@@ -17,7 +20,8 @@ export default function Session({ registro }: { registro: boolean }) {
         method: 'POST', body: JSON.stringify(payload),
       });
       localStorage.setItem('token', result.token);
-      location.assign('/reservas');
+      onAuthenticated(result.token);
+      navigate(state?.returnTo ?? '/reservas', { replace: true });
     } catch (error) {
       setError((error as Error).message);
     } finally {
@@ -27,6 +31,7 @@ export default function Session({ registro }: { registro: boolean }) {
 
   return <>
     <Title title={registro ? 'Crea tu cuenta' : 'Inicia sesión'} image="cafe-colombiano-en-rama" />
+    {state?.message && <p className="status" role="status">{state.message}</p>}
     <form className="surface form narrow" onSubmit={submit}>
       {registro && <label>Nombre<input name="nombre" maxLength={100} autoComplete="name" required /></label>}
       <label>Correo electrónico<input name="email" type="email" maxLength={100} autoComplete="email" required /></label>
@@ -37,7 +42,7 @@ export default function Session({ registro }: { registro: boolean }) {
       </>}
       {error && <p className="error" role="alert">{error}</p>}
       <button disabled={busy}>{busy ? 'Enviando…' : registro ? 'Registrarme' : 'Entrar'}</button>
-      <a href={registro ? '/login' : '/registro'}>{registro ? 'Ya tengo una cuenta' : 'Crear una cuenta'}</a>
+      <Link to={registro ? '/login' : '/registro'} state={state}>{registro ? 'Ya tengo una cuenta' : 'Crear una cuenta'}</Link>
     </form>
   </>;
 }

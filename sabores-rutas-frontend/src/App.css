@@ -34,6 +34,8 @@ button:hover, .button:hover, .hc-btn:hover { background: var(--dark-leaf); color
 button:disabled { opacity: .58; cursor: wait; }
 button.secondary { background: var(--paper); color: var(--leaf); border-color: var(--line); }
 button.secondary:hover { background: #eee5d7; }
+.button.secondary { background: var(--paper); color: var(--leaf); border-color: #788578; }
+.button.secondary:hover { background: #e6eee6; color: var(--dark-leaf); }
 .skip { position: fixed; top: -5rem; left: 1rem; padding: .8rem; background: white; z-index: 4; }
 .skip:focus { top: .5rem; }
 .site-header { background: var(--paper); border-bottom: 1px solid var(--line); }
@@ -79,20 +81,27 @@ nav a[aria-current=page] { color: var(--clay); text-decoration: underline; text-
 .home-links a { color: white; text-decoration: none; background-size: cover; background-position: center; min-height: 240px; border-radius: .9rem; padding: 1.3rem; display: grid; align-content: end; }
 .home-links a span { text-decoration: underline; text-underline-offset: .28em; }
 .place-card, .surface { border: 1px solid var(--line); background: var(--paper); border-radius: .85rem; overflow: hidden; }
-.place-card { box-shadow: 0 10px 24px #44331b0b; }
+.place-card, .food-card { box-shadow: 0 10px 24px #44331b0b; transition: box-shadow .25s ease; }
 .card-thumb { position: relative; }
-.card-img { width: 100%; aspect-ratio: 8 / 5; object-fit: cover; }
-.catalog-image-pending { display: grid; place-items: center; min-height: 3rem; aspect-ratio: 4 / 3; text-align: center; background: #f4ebe0; color: #75422c; border-radius: .55rem; }
-.catalog-image-pending.card-img { aspect-ratio: 8 / 5; }
+.catalog-image { position: relative; width: 100%; aspect-ratio: 4 / 3; overflow: hidden; background: #f2e7d7; border-radius: .55rem; }
+.catalog-image img { width: 100%; height: 100%; object-fit: cover; transition: transform .35s ease; }
+.catalog-image.card-img { border-radius: 0; }
+@media (hover: hover) {
+  .place-card:hover, .food-card:hover { box-shadow: 0 14px 32px #44331b23; }
+  .place-card:hover .catalog-image img, .food-card:hover .catalog-image img { transform: scale(1.035); }
+}
+.image-credit-badge {
+  position: absolute; left: .55rem; bottom: .55rem; padding: .2rem .48rem;
+  border-radius: .3rem; background: #12271de3; color: var(--cream); font-size: .7rem;
+}
 .price-badge { position: absolute; bottom: .75rem; right: .75rem; border-radius: 2rem; padding: .35rem .7rem; background: var(--paper); color: var(--leaf); font-size: .86rem; }
 .card-content, .surface { padding: 1.15rem; }
 .card-content h2 { font-size: 1.6rem; margin: 0; }
 .card-desc, .address-tag { color: var(--muted); }
 .card-footer { margin-top: 1rem; display: flex; flex-wrap: wrap; gap: .65rem; justify-content: space-between; }
 .detail { margin: 1rem 0; display: grid; grid-template-columns: 1fr 1fr; gap: 1.4rem; align-items: center; }
-.detail img { width: 100%; border-radius: .55rem; aspect-ratio: 4 / 3; object-fit: cover; }
 .detail h1 { font-size: clamp(2rem, 4vw, 3.7rem); }
-.food-card img { width: 100%; aspect-ratio: 2 / 1; object-fit: cover; border-radius: .5rem; margin-bottom: .85rem; }
+.food-card .catalog-image { margin-bottom: .85rem; }
 .status { padding: 1rem; border-radius: .6rem; background: #eee6d7; margin: 1rem 0; }
 .error { color: #84261b; }
 .status.error { background: #fae7dc; }
@@ -112,8 +121,8 @@ th, td { text-align: left; border-bottom: 1px solid var(--line); padding: .6rem;
 .stops { list-style: decimal inside; }
 .stops li { display: list-item; }
 .stops li > div { padding-top: .65rem; }
-.stops img { width: min(100%, 250px); margin-top: .6rem; aspect-ratio: 2 / 1; object-fit: cover; border-radius: .5rem; }
-.route-thumbnail { width: 88px; aspect-ratio: 4 / 3; object-fit: cover; border-radius: .4rem; }
+.stops .catalog-image { width: min(100%, 250px); margin-top: .6rem; padding: 0; }
+.catalog-image.route-thumbnail { width: 88px; border-radius: .4rem; }
 details { margin-block: .75rem; }
 summary { cursor: pointer; font-weight: 650; }
 .dashboard-container iframe { width: 100%; aspect-ratio: 4 / 3; min-height: 350px; display: block; border: 1px solid var(--line); border-radius: .85rem; background: var(--paper); }
@@ -126,5 +135,6 @@ summary { cursor: pointer; font-weight: 650; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .hc-slide { transition: none; }
+  .hc-slide, .place-card, .food-card, .catalog-image img { transition: none; }
+  .place-card:hover .catalog-image img, .food-card:hover .catalog-image img { transform: none; }
 }

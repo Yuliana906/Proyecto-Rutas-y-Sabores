@@ -1,24 +1,25 @@
+import { Link } from 'react-router-dom';
 import { useCallback, useEffect, useState } from 'react';
-const hero1 = '/img/ruta-sabores-tradicionales-de-santuario.jpg';
-const hero2 = '/img/cafe-colombiano-en-rama.jpg';
-const hero3 = '/img/panorama-de-santuario-y-alrededores.jpg';
+const hero1 = '/img/calle-real-santuario.webp';
+const hero2 = '/img/cafe-colombiano-en-rama.webp';
+const hero3 = '/img/panorama-de-santuario-y-alrededores.webp';
 
 const slides = [
   {
     img: hero1,
-    pill: '🏔️ Santuario, Risaralda',
+    pill: 'Santuario, Risaralda',
     title: 'Ruta Gastronómica & Cultural',
     text: 'Descubre los mejores cafés de origen, gastronomía tradicional y paisajes inolvidables al pie del Parque Nacional Natural Tatamá.',
   },
   {
     img: hero2,
-    pill: '☕ Café de origen',
+    pill: 'Café de origen',
     title: 'El sabor de la montaña en cada taza',
     text: 'Prueba café de alta montaña, panadería artesanal y recetas que se han heredado por generaciones.',
   },
   {
     img: hero3,
-    pill: '🌄 Naturaleza y miradores',
+    pill: 'Naturaleza y miradores',
     title: 'Paisajes que no vas a olvidar',
     text: 'Atardeceres frente al Tatamá, calles coloridas y rincones perfectos para llevarte en fotos y recuerdos.',
   },
@@ -67,12 +68,12 @@ export default function HeroCarousel() {
         <h1 className="hc-title">{s.title}</h1>
         <p className="hc-text">{s.text}</p>
         <div className="hc-actions">
-          <a href="#lugares" className="hc-btn hc-btn--primary">
+          <Link to="/#lugares" className="hc-btn hc-btn--primary">
             Explorar lugares
-          </a>
-          <a href="/reservas" className="hc-btn hc-btn--glass">
+          </Link>
+          <Link to="/reservas" className="hc-btn hc-btn--glass">
             Reservar ahora
-          </a>
+          </Link>
         </div>
       </div>
 

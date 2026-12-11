@@ -1,0 +1,74 @@
+{
+  "places": {
+    "restaurante el deleite de santuario": "/img/ilustrativa-lugar-restaurante-el-deleite-de-santuario.webp",
+    "ancestral café y helado": "/img/ilustrativa-lugar-ancestral-cafe-y-helado-con-reposteria.webp",
+    "restaurante tatamá": "/img/ilustrativa-lugar-restaurante-tatama.webp",
+    "bella vista mirador": "/img/ilustrativa-bella-vista-mirador.webp",
+    "parque principal de santuario": "/img/ilustrativa-parque-principal-de-santuario.webp",
+    "hotel santuario plaza": "/img/ilustrativa-hotel-santuario-plaza-habitacion-colonial.webp",
+    "panadería servi pan": "/img/ilustrativa-lugar-panaderia-servi-pan.webp",
+    "panadería el cafetal": "/img/ilustrativa-lugar-panaderia-el-cafetal.webp",
+    "centro de visitantes planes de san rafael": "/img/ilustrativa-centro-visitantes-planes-san-rafael.webp",
+    "parque nacional natural tatamá": "/img/lugar-parque-nacional-natural-tatama.webp",
+    "tienda del café asocafé tatamá": "/img/ilustrativa-lugar-tienda-del-cafe-asocafe-tatama.webp"
+  },
+  "menus": {
+    "restaurante el deleite de santuario": {
+      "bandeja paisa tradicional": "/img/plato-bandeja-paisa-tradicional.webp",
+      "sopa de sancocho trifásico": "/img/ilustrativa-sopa-de-sancocho-trifasico.webp",
+      "trucha a la plancha": "/img/ilustrativa-trucha-a-la-plancha.webp",
+      "mondongo santuareño": "/img/ilustrativa-mondongo-santuareno.webp",
+      "lomo de cerdo en salsa de mora": "/img/ilustrativa-lomo-de-cerdo-en-salsa-de-mora.webp",
+      "churrasco 300g": "/img/plato-churrasco-300g.webp",
+      "pechuga a la plancha": "/img/ilustrativa-pechuga-a-la-plancha.webp",
+      "costillas bbq": "/img/plato-costillas-bbq.webp"
+    },
+    "ancestral café y helado": {
+      "espresso de origen": "/img/plato-espresso-de-origen.webp",
+      "cappuccino cremoso": "/img/ilustrativa-cappuccino-cremoso.webp",
+      "torta artesanal de café": "/img/ilustrativa-torta-artesanal-de-cafe.webp",
+      "granizado de café especial": "/img/ilustrativa-granizado-de-cafe-especial.webp",
+      "cold brew artesanal": "/img/plato-cold-brew-artesanal.webp",
+      "waffle con frutos rojos": "/img/ilustrativa-waffle-con-frutos-rojos.webp",
+      "latte macchiato": "/img/plato-latte-macchiato.webp",
+      "cheesecake de maracuyá": "/img/plato-cheesecake-de-maracuya.webp",
+      "té verde con jengibre y limón": "/img/ilustrativa-te-verde-con-jengibre-y-limon.webp",
+      "muffin de arándanos": "/img/plato-muffin-de-arandanos.webp"
+    },
+    "restaurante tatamá": {
+      "pan de bono tradicional": "/img/ilustrativa-pan-de-bono-tradicional.webp",
+      "fiambre santuareño": "/img/ilustrativa-fiambre-santuareno.webp",
+      "sudado de muchacho": "/img/ilustrativa-sudado-de-muchacho.webp",
+      "caldo de costilla": "/img/plato-caldo-de-costilla.webp",
+      "arepa con todo": "/img/ilustrativa-arepa-con-todo.webp",
+      "chorizo santuareño artesanal": "/img/ilustrativa-chorizo-santuareno-artesanal.webp",
+      "ajiaco santafereño": "/img/ilustrativa-ajiaco-santafereno.webp",
+      "sobrebarriga en salsa": "/img/ilustrativa-sobrebarriga-en-salsa.webp",
+      "picada familiar para 4": "/img/ilustrativa-picada-familiar-para-4.webp"
+    },
+    "hotel santuario plaza": {
+      "desayuno campesino": "/img/ilustrativa-desayuno-campesino.webp",
+      "cena gourmet colonial": "/img/ilustrativa-cena-gourmet-colonial.webp",
+      "coctel de bienvenida tatamá": "/img/ilustrativa-coctel-de-bienvenida-tatama.webp",
+      "noche romántica - vino & quesos": "/img/ilustrativa-noche-romantica-vino-quesos.webp"
+    },
+    "panadería servi pan": {
+      "buñuelo colombiano": "/img/plato-bunuelo-colombiano.webp"
+    },
+    "panadería el cafetal": {
+      "pan aliñado": "/img/ilustrativa-pan-alinado.webp"
+    },
+    "tienda del café asocafé tatamá": {
+      "café tostado perla dorada": "/img/plato-cafe-tostado-perla-dorada.webp",
+      "tinto de origen": "/img/plato-tinto-de-origen.webp"
+    }
+  },
+  "routes": {
+    "ruta del café y la vista tatamá": "/img/ilustrativa-ruta-cafe-y-vista-tatama.webp",
+    "sabores tradicionales de santuario": "/img/ilustrativa-ruta-sabores-tradicionales.webp"
+  },
+  "aliases": {
+    "mirador panorámico tatamá": "bella vista mirador",
+    "sobrebarruga en salsa": "sobrebarriga en salsa"
+  }
+}
