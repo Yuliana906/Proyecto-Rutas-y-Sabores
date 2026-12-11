@@ -1,0 +1,80 @@
+.session-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
+  align-items: stretch;
+  gap: clamp(1rem, 3vw, 2.5rem);
+  max-width: 1080px;
+  margin: clamp(.4rem, 2vw, 1.5rem) auto;
+}
+.session-photo {
+  display: flex;
+  align-items: end;
+  min-height: 490px;
+  padding: clamp(1.5rem, 5vw, 3.5rem);
+  color: var(--cream);
+  border-radius: 1.3rem;
+  background: linear-gradient(0deg, #152e23 0%, #172d24e6 35%, #172d2417 90%),
+    url('/img/calle-real-santuario.webp') center / cover;
+}
+.session-photo h2 { font-size: clamp(2.6rem, 5vw, 4.4rem); margin: .6rem 0; }
+.session-card {
+  align-self: center;
+  padding: clamp(1.3rem, 3.5vw, 2.8rem);
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 1.3rem;
+  box-shadow: 0 14px 36px #34241812;
+}
+.session-card h1 { font-size: clamp(2.15rem, 4vw, 3.1rem); color: var(--dark-leaf); }
+.session-notice { color: var(--leaf); background: #e8eee5; border-radius: .5rem; padding: .7rem .85rem; }
+.session-field { display: grid; gap: .35rem; }
+.session-field small { font-size: .875rem; }
+.session-input { position: relative; display: flex; align-items: center; }
+.session-input input { min-height: 48px; }
+.session-input-password input { padding-right: 6rem; }
+.session-input input:focus-visible { outline: 2px solid var(--clay); outline-offset: 1px; border-color: var(--clay); }
+.session-field [aria-invalid="true"] { border-color: #84261b; }
+.password-toggle { position: absolute; right: 3px; padding: .5rem; min-width: 5rem; min-height: 42px; font-size: .85rem; }
+.session-form > button { width: 100%; }
+.session-switch { display: flex; flex-wrap: wrap; align-items: center; gap: .2rem .4rem; padding-top: .65rem; border-top: 1px solid var(--line); }
+@media (max-width: 760px) {
+  .session-layout { grid-template-columns: 1fr; }
+  .session-photo { min-height: 245px; }
+}
+
+.site-header--login .topbar { display: flex; gap: .75rem; }
+.site-header--login .login-back {
+  display: inline-flex; align-items: center; gap: .5rem; white-space: nowrap;
+  color: var(--leaf); font-size: .94rem; font-weight: 650; text-decoration: none;
+}
+.site-header--login .login-back:hover { text-decoration: underline; }
+.login-shell { max-width: 1320px; }
+.login-layout {
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: 0; max-width: 1130px; overflow: hidden;
+  border: 1px solid var(--line); border-radius: .95rem; background: var(--paper);
+}
+.login-photo { width: 100%; height: 100%; min-height: 525px; object-fit: cover; object-position: 48% center; }
+.login-layout .session-card {
+  width: 100%; max-width: 510px; margin-inline: auto; padding: clamp(1.4rem, 5vw, 4.4rem);
+  border: 0; border-radius: 0; box-shadow: none;
+}
+.login-layout .session-card h1 { font-size: clamp(2.6rem, 4.3vw, 3.75rem); margin-bottom: .5rem; }
+.login-intro { color: var(--muted); }
+.login-layout .session-form { margin-top: 1.55rem; gap: 1rem; }
+.login-layout .session-input-password input { padding-right: 3.3rem; }
+.login-layout .password-toggle { width: 42px; min-width: 42px; color: var(--leaf); background: transparent; }
+.login-layout .password-toggle:hover { background: #e4ebe2; }
+.login-layout .session-form > button { min-height: 48px; margin-top: .3rem; }
+.login-layout .session-switch { justify-content: center; text-align: center; row-gap: 0; }
+.login-layout .session-switch a { color: var(--leaf); background: transparent; }
+.login-layout .session-switch a:hover { text-decoration: underline; }
+@media (max-width: 760px) {
+  .login-layout { grid-template-columns: 1fr; }
+  .login-layout .session-card { grid-row: 1; max-width: 490px; }
+  .login-photo { min-height: 0; height: clamp(150px, 40vw, 245px); object-position: center 48%; }
+}
+@media (max-width: 370px) {
+  .site-header--login .brand span { font-size: 1.1rem; }
+  .site-header--login .login-back { font-size: .82rem; gap: .3rem; }
+}

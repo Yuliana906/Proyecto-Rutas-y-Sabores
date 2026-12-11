@@ -21,9 +21,9 @@ export function Places({ featured = false }: { featured?: boolean }) {
   const places = useData<Establecimiento[]>(`/establecimientos?${params}`);
 
   return <>
-    {featured ? <div id="lugares" className="section-heading"><h2>Sabores y lugares para descubrir</h2><Link to="/establecimientos">Ver todos</Link></div>
+    {featured ? <div id="lugares" className="section-heading"><h2 id="lugares-titulo">Sabores y lugares para descubrir</h2><Link to="/establecimientos">Ver todos <span aria-hidden="true">→</span></Link></div>
       : <Title title="Establecimientos" description="Cafés de origen, cocina local y miradores en Santuario." image="ruta-sabores-tradicionales-de-santuario" />}
-    <DataState query={categories}>{(items) => items.length ? <CategoryFilter categorias={items} categoriaSeleccionada={category}
+    <DataState query={categories}>{(items) => items.length ? <CategoryFilter categorias={items} categoriaSeleccionada={category} showIcons={featured}
       onSelectCategoria={(value) => { setCategory(value); setPage(1); }} /> : <p className="status">Aún no hay categorías.</p>}</DataState>
     {!featured && <label className="search">Buscar por nombre<input type="search" value={search} onChange={(event) => {
       setSearch(event.target.value); setPage(1);

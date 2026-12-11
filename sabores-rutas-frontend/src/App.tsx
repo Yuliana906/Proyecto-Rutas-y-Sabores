@@ -2,8 +2,9 @@ import { useEffect, useState, type ReactNode } from 'react';
 import { Link, Navigate, Route, Routes, useLocation, useParams } from 'react-router-dom';
 import { useData } from './services/useData';
 import './App.css';
+import './Home.css';
 import Dashboard from './components/Dashboard';
-import HeroCarousel from './components/HeroCarousel';
+import HomeHero from './components/HomeHero';
 import ReservasPanel from './components/ReservasPanel';
 import Session from './components/Session';
 import Management from './components/Management';
@@ -15,8 +16,8 @@ import type { Usuario } from './types';
 
 function Home() {
   return <>
-    <HeroCarousel />
-    <Places featured />
+    <HomeHero />
+    <section className="home-catalog" aria-labelledby="lugares-titulo"><Places featured /></section>
     <div className="home-links">
       <Link to="/rutas" style={{ backgroundImage: 'linear-gradient(0deg,#20130ee8,#20130e20),url(/img/paisaje-tatama-desde-pueblo-rico.webp)' }}><h2>Rutas turísticas</h2><span>Explora las paradas del recorrido →</span></Link>
       <Link to="/reservas" style={{ backgroundImage: 'linear-gradient(0deg,#20130ee8,#20130e20),url(/img/plato-bandeja-paisa-tradicional.webp)' }}><h2>Reserva tu visita</h2><span>Elige un lugar y una fecha →</span></Link>
@@ -72,6 +73,9 @@ function NavigationScroll() {
 }
 
 function App() {
+  const pathname = useLocation().pathname.replace(/\/$/, '');
+  const home = pathname === '';
+  const login = pathname === '/login';
   const [token, setToken] = useState(() => localStorage.getItem('token'));
   const session = useData<Usuario>(token ? '/auth/me' : null);
   const user = session.data;
@@ -80,8 +84,8 @@ function App() {
   return <>
     <NavigationScroll />
     <a className="skip" href="#contenido">Saltar al contenido</a>
-    <Navbar user={user} logout={logout} />
-    <main className="shell" id="contenido">
+    <Navbar user={user} logout={logout} variant={home ? 'home' : login ? 'login' : undefined} />
+    <main className={home ? 'shell home-shell' : login ? 'shell login-shell' : 'shell'} id="contenido">
       {token && (session.loading || session.error) && <DataState query={session}>{() => null}</DataState>}
       {token && session.error && <button className="tertiary" onClick={logout}>Cerrar sesión</button>}
       <Routes>
