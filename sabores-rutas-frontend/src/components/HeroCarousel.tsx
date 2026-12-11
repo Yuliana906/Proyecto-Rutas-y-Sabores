@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
-import hero1 from '../assets/hero.jpg';
-import hero2 from '../assets/hero2.jpg';
-import hero3 from '../assets/hero3.jpg';
+const hero1 = '/img/ruta-sabores-tradicionales-de-santuario.jpg';
+const hero2 = '/img/cafe-colombiano-en-rama.jpg';
+const hero3 = '/img/panorama-de-santuario-y-alrededores.jpg';
 
 const slides = [
   {
@@ -28,7 +28,8 @@ const INTERVALO = 6000;
 
 export default function HeroCarousel() {
   const [actual, setActual] = useState(0);
-  const [pausa, setPausa] = useState(false);
+  const [pausa, setPausa] = useState(() => matchMedia('(prefers-reduced-motion: reduce)').matches);
+  const [hover, setHover] = useState(false);
 
   const siguiente = useCallback(
     () => setActual((i) => (i + 1) % slides.length),
@@ -38,18 +39,18 @@ export default function HeroCarousel() {
     setActual((i) => (i - 1 + slides.length) % slides.length);
 
   useEffect(() => {
-    if (pausa) return;
+    if (pausa || hover) return;
     const id = setInterval(siguiente, INTERVALO);
     return () => clearInterval(id);
-  }, [pausa, siguiente, actual]);
+  }, [pausa, hover, siguiente, actual]);
 
   const s = slides[actual];
 
   return (
     <section
       className="hc"
-      onMouseEnter={() => setPausa(true)}
-      onMouseLeave={() => setPausa(false)}
+      onMouseEnter={() => setHover(true)}
+      onMouseLeave={() => setHover(false)}
     >
       {slides.map((sl, i) => (
         <div
@@ -69,7 +70,7 @@ export default function HeroCarousel() {
           <a href="#lugares" className="hc-btn hc-btn--primary">
             Explorar lugares
           </a>
-          <a href="#reservas" className="hc-btn hc-btn--glass">
+          <a href="/reservas" className="hc-btn hc-btn--glass">
             Reservar ahora
           </a>
         </div>
@@ -83,6 +84,7 @@ export default function HeroCarousel() {
       </button>
 
       <div className="hc-dots">
+        <button className="hc-pause" aria-pressed={pausa} onClick={() => setPausa(!pausa)}>{pausa ? 'Reproducir' : 'Pausar'}</button>
         {slides.map((_, i) => (
           <button
             key={i}

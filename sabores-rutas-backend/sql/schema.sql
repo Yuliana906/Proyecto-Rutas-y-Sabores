@@ -104,6 +104,7 @@ CREATE TABLE rutas (
   usuario_id BIGINT NOT NULL REFERENCES usuarios(id) ON DELETE CASCADE,
   nombre VARCHAR(120) NOT NULL,
   descripcion TEXT,
+  imagen_portada VARCHAR(255) NULL,
   token_publico CHAR(36) NOT NULL UNIQUE,
   es_publica BOOLEAN NOT NULL DEFAULT FALSE,
   fecha_creacion TIMESTAMPTZ DEFAULT CURRENT_TIMESTAMP

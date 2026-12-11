@@ -8,12 +8,14 @@ export default function Dashboard() {
       </header>
       <div className="dashboard-container">
         <iframe
+          loading="lazy"
           src={EMBED_URL}
           title="Dashboard analítico Sabores & Rutas"
           allowFullScreen
           sandbox="allow-storage-access-by-user-activation allow-scripts allow-same-origin allow-popups"
         />
       </div>
+      <p><a href={EMBED_URL} target="_blank" rel="noreferrer">Abrir el informe de reservas</a></p>
     </section>
   );
 }

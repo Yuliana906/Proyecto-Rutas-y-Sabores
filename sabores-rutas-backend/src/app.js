@@ -1,4 +1,4 @@
-require('dotenv').config();
+if (process.env.SANTUARIO_SKIP_DOTENV !== '1') require('dotenv').config();
 const express = require('express');
 const cors = require('cors');
 const helmet = require('helmet');

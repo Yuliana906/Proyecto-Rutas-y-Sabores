@@ -67,8 +67,8 @@ const cambiarEstado = async (req, res) => {
   if (!result.rows.length) throw new AppError('Reserva no encontrada', 404);
 
   const fila = result.rows[0];
-  const esDueno = fila.propietario_id === req.user.id || req.user.rol === 'ADMIN';
-  const esCliente = fila.usuario_id === req.user.id;
+  const esDueno = String(fila.propietario_id) === String(req.user.id) || req.user.rol === 'ADMIN';
+  const esCliente = String(fila.usuario_id) === String(req.user.id);
 
   // El cliente solo puede cancelar. El dueño puede cambiar a cualquier estado.
   if (!esDueno && !(esCliente && estado === 'CANCELADA')) {

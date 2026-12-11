@@ -1,0 +1,1 @@
+ALTER TABLE rutas ADD COLUMN IF NOT EXISTS imagen_portada VARCHAR(255);

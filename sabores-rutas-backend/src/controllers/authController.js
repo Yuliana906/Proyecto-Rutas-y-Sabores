@@ -10,15 +10,22 @@ const firmar = (user) =>
   });
 
 const register = async (req, res) => {
-  const { nombre, email, password, telefono } = req.body;
+  const { nombre, email, password, telefono, acepta_politica } = req.body;
+
+  if (acepta_politica !== true) {
+    throw new AppError('Debes aceptar la política de tratamiento de datos', 400);
+  }
 
   const existe = await pool.query('SELECT id FROM usuarios WHERE email = $1', [email]);
   if (existe.rows.length) throw new AppError('El email ya está registrado', 409);
 
   const hash = await bcrypt.hash(password, 10);
   const r = await pool.query(
-    'INSERT INTO usuarios (nombre, email, password_hash, telefono) VALUES ($1, $2, $3, $4) RETURNING id',
-    [nombre, email, hash, telefono || null]
+    `INSERT INTO usuarios
+       (nombre, email, password_hash, telefono, acepta_politica, fecha_aceptacion)
+     VALUES ($1, $2, $3, $4, $5, NOW())
+     RETURNING id`,
+    [nombre, email, hash, telefono || null, true]
   );
 
   const user = { id: r.rows[0].id, nombre, email, rol: 'CLIENTE' };
@@ -44,7 +51,7 @@ const login = async (req, res) => {
 
 const me = async (req, res) => {
   const result = await pool.query(
-    'SELECT id, nombre, email, rol, telefono, fecha_registro FROM usuarios WHERE id = $1',
+    'SELECT id, nombre, email, rol, telefono, acepta_politica, fecha_aceptacion, fecha_registro FROM usuarios WHERE id = $1',
     [req.user.id]
   );
   if (!result.rows.length) throw new AppError('Usuario no encontrado', 404);

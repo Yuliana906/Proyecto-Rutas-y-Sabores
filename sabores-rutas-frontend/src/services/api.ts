@@ -1,47 +1,6 @@
-import type { Categoria, Establecimiento } from '../types';
-
-// La URL base correcta según tu servidor Express:
 const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:3000/api/v1';
 
-export const getCategorias = async (): Promise<Categoria[]> => {
-  try {
-    const res = await fetch(`${API_URL}/categorias`);
-    if (!res.ok) {
-      throw new Error(`Error HTTP ${res.status}`);
-    }
-    const json = await res.json();
-    
-    // Si la respuesta es directa [ ... ] o viene envuelta { status, data: [ ... ] }
-    if (Array.isArray(json)) return json;
-    if (json && Array.isArray(json.data)) return json.data;
-    
-    return [];
-  } catch (err) {
-    console.error('Error consultando /api/v1/categorias:', err);
-    return [];
-  }
-};
-
-export const getEstablecimientos = async (): Promise<Establecimiento[]> => {
-  try {
-    const res = await fetch(`${API_URL}/establecimientos`);
-    if (!res.ok) {
-      throw new Error(`Error HTTP ${res.status}`);
-    }
-    const json = await res.json();
-
-    if (Array.isArray(json)) return json;
-    if (json && Array.isArray(json.data)) return json.data;
-
-    return [];
-  } catch (err) {
-    console.error('Error consultando /api/v1/establecimientos:', err);
-    return [];
-  }
-};
-
-// Helper genérico con token (para login, reservas, etc.)
-export async function api(path: string, options: RequestInit = {}) {
+export async function api<T = { data?: unknown }>(path: string, options: RequestInit = {}): Promise<T> {
   const token = localStorage.getItem('token');
   const res = await fetch(`${API_URL}${path}`, {
     ...options,
@@ -50,8 +9,16 @@ export async function api(path: string, options: RequestInit = {}) {
       ...(token ? { Authorization: `Bearer ${token}` } : {}),
       ...(options.headers || {}),
     },
+  }).catch((error: unknown) => {
+    if (options.signal?.aborted) throw error;
+    throw new Error('No se pudo conectar con el servidor. Intenta de nuevo.');
   });
-  const json = await res.json().catch(() => ({}));
-  if (!res.ok) throw new Error(json.message ?? 'Error en la petición');
+  const json = await res.json().catch(() => null);
+  if (!res.ok) throw new Error(json?.message || `No se pudo completar la solicitud (HTTP ${res.status}).`);
+  if (!json || typeof json !== 'object') throw new Error('La API devolvió una respuesta inesperada.');
   return json;
+}
+
+export function guardar(path: string, method: string, data?: object) {
+  return api(path, { method, body: data && JSON.stringify(data) });
 }

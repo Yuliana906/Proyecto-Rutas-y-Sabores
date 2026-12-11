@@ -30,13 +30,13 @@ const getEstablecimientos = async (req, res, next) => {
       where.push(`e.nombre ILIKE $${params.length}`);
     }
 
-    const lim = Math.min(Number(limit) || 20, 50);
-    const offset = ((Number(page) || 1) - 1) * lim;
+    const lim = Math.min(Math.max(parseInt(limit, 10) || 20, 1), 50);
+    const offset = (Math.max(parseInt(page, 10) || 1, 1) - 1) * lim;
     params.push(lim, offset);
 
     const sql = `SELECT ${select} FROM establecimientos e
                  ${where.length ? 'WHERE ' + where.join(' AND ') : ''}
-                 ORDER BY ${order}
+                 ORDER BY ${order} NULLS LAST, e.id
                  LIMIT $${params.length - 1} OFFSET $${params.length}`;
 
     const result = await pool.query(sql, params);
@@ -59,7 +59,7 @@ const getEstablecimientoById = async (req, res, next) => {
     );
 
     const resenasResult = await pool.query(
-      `SELECT r.id, r.calificacion, r.comentario, r.fecha, u.nombre AS autor
+      `SELECT r.id, r.usuario_id, r.calificacion, r.comentario, r.fecha, u.nombre AS autor
        FROM resenas r JOIN usuarios u ON u.id = r.usuario_id
        WHERE r.establecimiento_id = $1 ORDER BY r.fecha DESC`,
       [id]
@@ -78,15 +78,23 @@ const getEstablecimientoById = async (req, res, next) => {
   }
 };
 
+const getEstablecimientosGestion = async (req, res) => {
+  const result = await pool.query(
+    "SELECT * FROM establecimientos WHERE propietario_id = $1 OR $2 = 'ADMIN' ORDER BY nombre, id",
+    [req.user.id, req.user.rol]
+  );
+  res.json({ status: 'success', data: result.rows });
+};
+
 const crearEstablecimiento = async (req, res, next) => {
   try {
-    const { categoria_id, nombre, descripcion, direccion, latitud, longitud, precio_promedio } = req.body;
+    const { categoria_id, nombre, descripcion, direccion, latitud, longitud, precio_promedio, imagen_portada } = req.body;
 
     const result = await pool.query(
       `INSERT INTO establecimientos
-       (propietario_id, categoria_id, nombre, descripcion, direccion, latitud, longitud, precio_promedio)
-       VALUES ($1, $2, $3, $4, $5, $6, $7, $8) RETURNING id`,
-      [req.user.id, categoria_id, nombre, descripcion || null, direccion, latitud, longitud, precio_promedio || 0]
+       (propietario_id, categoria_id, nombre, descripcion, direccion, latitud, longitud, precio_promedio, imagen_portada)
+       VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9) RETURNING id`,
+      [req.user.id, categoria_id, nombre, descripcion || null, direccion, latitud, longitud, precio_promedio || 0, imagen_portada || null]
     );
 
     res.status(201).json({ status: 'success', id: result.rows[0].id });
@@ -98,12 +106,15 @@ const crearEstablecimiento = async (req, res, next) => {
 const actualizarEstablecimiento = async (req, res, next) => {
   try {
     const { id } = req.params;
-    const { nombre, descripcion, direccion, precio_promedio } = req.body;
+    const { nombre, descripcion, direccion, precio_promedio, categoria_id, latitud, longitud, imagen_portada } = req.body;
 
     const result = await pool.query(
-      `UPDATE establecimientos SET nombre = $1, descripcion = $2, direccion = $3, precio_promedio = $4
+      `UPDATE establecimientos SET nombre = $1, descripcion = $2, direccion = $3, precio_promedio = $4,
+        categoria_id = COALESCE($8, categoria_id), latitud = COALESCE($9, latitud),
+        longitud = COALESCE($10, longitud),
+        imagen_portada = CASE WHEN $11 THEN $12 ELSE imagen_portada END
        WHERE id = $5 AND (propietario_id = $6 OR $7 = 'ADMIN') RETURNING id`,
-      [nombre, descripcion, direccion, precio_promedio, id, req.user.id, req.user.rol]
+      [nombre, descripcion, direccion, precio_promedio, id, req.user.id, req.user.rol, categoria_id, latitud, longitud, imagen_portada !== undefined, imagen_portada || null]
     );
 
     if (!result.rows.length) throw new AppError('No encontrado o sin permisos', 404);
@@ -131,6 +142,7 @@ const eliminarEstablecimiento = async (req, res, next) => {
 
 module.exports = {
   getEstablecimientos,
+  getEstablecimientosGestion,
   getEstablecimientoById,
   crearEstablecimiento,
   actualizarEstablecimiento,

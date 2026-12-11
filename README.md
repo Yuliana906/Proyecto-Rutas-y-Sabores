@@ -12,7 +12,7 @@ Plataforma web de gastronomía y turismo de Santuario (Risaralda): catálogo de 
 | Dashboard Looker Studio | https://datastudio.google.com/embed/reporting/b51abdc1-caaa-49cb-8dcb-de1d16494fcc/page/qmtAG |
 | Video demostrativo | https://www.youtube.com/watch?v=fxupoFdIBtQ |
 
-> Nota: el backend está en el plan gratuito de Render; la primera petición después de un rato de inactividad puede tardar hasta un minuto. 
+> Nota: el backend está en el plan gratuito de Render; la primera petición después de un rato de inactividad puede tardar hasta un minuto.
 
 ## Arquitectura
 
@@ -35,7 +35,7 @@ React + Vite + TypeScript  ──HTTP──▶  Node + Express (JWT)  ──pg�
 
 ### 1. Base de datos
 1. En Supabase abre **SQL Editor**.
-2. Ejecuta `sabores-rutas-backend/sql/schema.sql` (crea tipos, tablas e índices).
+2. Solo en una base nueva y vacía, ejecuta `sabores-rutas-backend/sql/schema.sql`. El script elimina tablas y tipos existentes antes de crearlos.
 3. Ejecuta `sabores-rutas-backend/sql/seed.sql` (datos iniciales y ajuste de secuencias).
 
 ### 2. Backend
@@ -80,10 +80,45 @@ Abre `http://localhost:5173`.
 
 ## Modelo de datos
 
+### Pruebas de integración locales
+
+Usa una instancia temporal de PostgreSQL que escuche únicamente en `127.0.0.1:55439`, con usuario `sandbox` y base vacía `santuario_integration`. Carga el fixture mínimo de prueba.
+
+```powershell
+psql -h 127.0.0.1 -p 55439 -U sandbox -d santuario_integration -v ON_ERROR_STOP=1 -f sabores-rutas-backend/test/fixture.sql
+```
+
+Inicia la API en otra terminal con la configuración de esa instancia temporal. Si usas autenticación local por confianza, el valor de `DB_PASSWORD` solo satisface la comprobación de configuración.
+
+```powershell
+$env:SANTUARIO_SKIP_DOTENV = '1'
+$env:DB_HOST = '127.0.0.1'
+$env:DB_PORT = '55439'
+$env:DB_USER = 'sandbox'
+$env:DB_NAME = 'santuario_integration'
+$env:DB_PASSWORD = 'solo-pruebas-locales'
+$env:DB_SSL = 'false'
+$env:JWT_SECRET = 'solo-pruebas-locales'
+$env:PORT = '3019'
+$env:FRONTEND_URL = 'http://localhost:5173'
+npm --prefix sabores-rutas-backend start
+```
+
+Desde la raíz del proyecto, con Node 22 o superior:
+
+```powershell
+node sabores-rutas-backend/test/integration.cjs
+$env:SANTUARIO_SKIP_DOTENV = '1'
+$env:VITE_API_URL = 'http://localhost:3019/api/v1'
+npm --prefix sabores-rutas-frontend run build
+npm --prefix sabores-rutas-frontend run lint
+```
+
+Las pruebas realizan peticiones HTTP y verifican persistencia, roles, CRUD y el manejo de identificadores fuera del rango seguro de JavaScript. Reinicia la instancia temporal tras cada sesión de pruebas.
+
 Script de creación: [`sql/schema.sql`](sabores-rutas-backend/sql/schema.sql) · Script de población: [`sql/seed.sql`](sabores-rutas-backend/sql/seed.sql)
 
 ### Diagrama Entidad-Relación
-
 ![Diagrama Entidad-Relación de Sabores & Rutas Santuario](docs/der.png)
 
 ### Integridad referencial
@@ -116,4 +151,4 @@ Los parámetros de conexión se entregan por el canal indicado por el docente y 
 
 - El backend se conecta con el rol `postgres` desde el servidor; la clave nunca llega al navegador.
 - Las tablas tienen RLS activado sin políticas públicas, de modo que la API REST pública de Supabase no expone datos. Looker usa un rol con política de solo lectura.
-- Los usuarios del seed tienen hashes de ejemplo; para iniciar sesión se debe registrar un usuario nuevo desde la web.
+- Las cuentas del seed usan hashes bcrypt para entornos de demostración. El seed incluye `admin@saboresyrutas.com` (ADMIN), `juan@restaurante.com` (PROPIETARIO) y `maria@cliente.com` (CLIENTE).

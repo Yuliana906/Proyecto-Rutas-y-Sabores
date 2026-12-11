@@ -1,6 +1,6 @@
 const express = require('express');
 const rateLimit = require('express-rate-limit');
-const { body } = require('express-validator');
+const { body, param } = require('express-validator');
 const router = express.Router();
 
 const validate = require('../middlewares/validate');
@@ -36,9 +36,11 @@ router.post('/auth/login', loginLimiter,
 
 router.get('/categorias', category.getCategorias);
 router.get('/establecimientos', place.getEstablecimientos);
+router.get('/establecimientos/gestion', ...soloDueno, place.getEstablecimientosGestion);
 router.get('/establecimientos/:id', place.getEstablecimientoById);
 router.get('/establecimientos/:id/menu', menu.getMenu);
 router.get('/establecimientos/:id/resenas', review.getResenas);
+router.get('/rutas/publicas', route.getRutasPublicas);
 router.get('/rutas/publica/:token', route.getRutaPublica);
 
 // ---------- CLIENTE (JWT) ----------
@@ -65,7 +67,16 @@ router.patch('/reservas/:id/estado', verifyToken,
 router.post('/resenas', verifyToken,
   body('establecimiento_id').isInt(),
   body('calificacion').isInt({ min: 1, max: 5 }),
+  body('comentario').optional({ values: 'null' }).isString(),
   validate, review.crearResena);
+router.put('/resenas/:id', verifyToken,
+  param('id').isInt({ min: 1 }),
+  body('calificacion').isInt({ min: 1, max: 5 }),
+  body('comentario').optional({ values: 'null' }).isString(),
+  validate, review.editarResena);
+router.delete('/resenas/:id', verifyToken,
+  param('id').isInt({ min: 1 }),
+  validate, review.borrarResena);
 
 // ---------- PROPIETARIO / ADMIN ----------
 router.post('/establecimientos', ...soloDueno,
@@ -77,6 +88,7 @@ router.post('/establecimientos', ...soloDueno,
   validate, place.crearEstablecimiento);
 router.put('/establecimientos/:id', ...soloDueno, place.actualizarEstablecimiento);
 router.delete('/establecimientos/:id', ...soloDueno, place.eliminarEstablecimiento);
+router.get('/establecimientos/:id/menu/gestion', ...soloDueno, menu.getMenuGestion);
 router.get('/establecimientos/:id/qr', ...soloDueno, menu.generarQR);
 router.get('/reservas/local/:id', ...soloDueno, reserva.reservasDeLocal);
 

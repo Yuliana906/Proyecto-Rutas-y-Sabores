@@ -1,0 +1,27 @@
+# Configuración local y credenciales
+.env
+.env.*
+!.env.example
+!.env.*.example
+.npmrc
+.netrc
+.git-credentials
+.aws/
+.ssh/
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa
+id_ed25519
+credentials.json
+secrets.json
+
+# Dependencias, compilación e historial de trabajo local
+node_modules/
+dist/
+dist-ssr/
+build/
+.project-history/
+.codex/
+/.publicacion-main.md

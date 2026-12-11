@@ -22,10 +22,11 @@ export const CategoryFilter = ({
   onSelectCategoria,
 }: CategoryFilterProps) => {
   return (
-    <div className="category-filter-container" style={{ display: 'flex', gap: '10px', flexWrap: 'wrap', marginBottom: '24px' }}>
+    <div className="category-filter">
       <button
         type="button"
         className={`filter-btn ${categoriaSeleccionada === null ? 'active' : ''}`}
+        aria-pressed={categoriaSeleccionada === null}
         onClick={() => onSelectCategoria(null)}
       >
         ✨ Todos los Lugares
@@ -36,6 +37,7 @@ export const CategoryFilter = ({
           key={cat.id}
           type="button"
           className={`filter-btn ${categoriaSeleccionada === cat.id ? 'active' : ''}`}
+          aria-pressed={categoriaSeleccionada === cat.id}
           onClick={() => onSelectCategoria(cat.id)}
         >
           <span>{getCategoryIcon(cat.nombre)}</span>
