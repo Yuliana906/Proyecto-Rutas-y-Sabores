@@ -10,16 +10,6 @@ interface CategoryFilterProps {
 
 const icons = { café: Coffee, restaurante: Utensils, panadería: Croissant, mirador: Mountain, 'sitio histórico': Landmark, naturaleza: Trees };
 
-const getCategoryIcon = (nombre: string) => {
-  const name = (nombre || '').toLowerCase();
-  if (name.includes('café') || name.includes('cafe')) return '☕';
-  if (name.includes('restaurante')) return '🍽️';
-  if (name.includes('panadería') || name.includes('panaderia')) return '🥐';
-  if (name.includes('mirador')) return '🌄';
-  if (name.includes('histórico') || name.includes('cultural') || name.includes('plaza')) return '🏛️';
-  return '🏷️';
-};
-
 export const CategoryFilter = ({
   categorias,
   categoriaSeleccionada,
@@ -30,11 +20,11 @@ export const CategoryFilter = ({
     <div className="category-filter" role="group" aria-label="Categorías">
       <button
         type="button"
-        className={showIcons ? 'filter-btn secondary' : `filter-btn ${categoriaSeleccionada === null ? 'active' : ''}`}
+        className="filter-btn secondary"
         aria-pressed={categoriaSeleccionada === null}
         onClick={() => onSelectCategoria(null)}
       >
-        {showIcons ? <><LayoutGrid size={17} aria-hidden="true" /> Todos los lugares</> : '? Todos los Lugares'}
+        {showIcons && <LayoutGrid size={17} aria-hidden="true" />} Todos los lugares
       </button>
 
       {categorias.map((cat) => {
@@ -43,11 +33,11 @@ export const CategoryFilter = ({
         <button
           key={cat.id}
           type="button"
-          className={showIcons ? 'filter-btn secondary' : `filter-btn ${categoriaSeleccionada === cat.id ? 'active' : ''}`}
+          className="filter-btn secondary"
           aria-pressed={categoriaSeleccionada === cat.id}
           onClick={() => onSelectCategoria(cat.id)}
         >
-          {showIcons ? <Icon size={17} aria-hidden="true" /> : <span>{getCategoryIcon(cat.nombre)}</span>} <span>{cat.nombre}</span>
+          {showIcons && <Icon size={17} aria-hidden="true" />} <span>{cat.nombre}</span>
         </button>
         );
       })}

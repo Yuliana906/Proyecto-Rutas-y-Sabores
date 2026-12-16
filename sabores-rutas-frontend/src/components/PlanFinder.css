@@ -1,0 +1,140 @@
+.plan-dialog {
+  --plan-padding: clamp(1rem, 3vw, 1.5rem);
+  width: min(740px, calc(100% - 2rem));
+  max-height: calc(100dvh - 2rem);
+  margin: auto;
+  padding: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scroll-padding-block-start: 5rem;
+  border: 1px solid var(--line);
+  border-radius: 1.15rem;
+  background: var(--cream);
+  color: var(--dark-leaf);
+  box-shadow: 0 16px 48px #12271d24;
+}
+
+.plan-dialog::backdrop { background: #13201980; }
+
+.plan-dialog .plan-header {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .75rem;
+  padding: .65rem var(--plan-padding);
+  border-bottom: 1px solid var(--line);
+  background: var(--cream);
+}
+
+.plan-header h2 {
+  display: flex;
+  align-items: center;
+  gap: .55rem;
+  margin: 0;
+  font-size: clamp(1.35rem, 3vw, 1.75rem);
+}
+
+.plan-header h2 svg { flex: none; color: var(--leaf); }
+
+.plan-dialog .plan-close {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--dark-leaf);
+}
+
+.plan-body { padding: 1rem var(--plan-padding) var(--plan-padding); }
+.plan-dialog form { display: grid; gap: .45rem; }
+
+.plan-dialog textarea {
+  min-height: 58px;
+  line-height: 1.4;
+  border-radius: .7rem;
+  resize: vertical;
+}
+
+.plan-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .55rem .9rem;
+  margin-top: .35rem;
+}
+
+.plan-examples {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4rem;
+}
+
+.plan-dialog .plan-examples button {
+  display: inline-flex;
+  align-items: center;
+  gap: .35rem;
+  min-height: 36px;
+  padding: .35rem .65rem;
+  border: 1px solid #dae2d5;
+  border-radius: 999px;
+  background: #edf1e8;
+  color: var(--dark-leaf);
+  font-size: .85rem;
+}
+
+.plan-dialog .plan-examples button:not(:disabled):hover,
+.plan-dialog .plan-close:hover { background: #dce8da; color: var(--dark-leaf); }
+
+.plan-controls > button { min-height: 44px; }
+.plan-dialog .plan-body p { max-width: none; font-size: .95rem; }
+.plan-dialog .plan-feedback p { margin: .85rem 0 .55rem; }
+
+.plan-results {
+  display: grid;
+  gap: .65rem;
+  margin-top: .65rem;
+}
+
+.plan-results .place-card {
+  display: grid;
+  grid-template-columns: clamp(150px, 31%, 208px) minmax(0, 1fr);
+}
+
+.plan-results .card-img { position: absolute; inset: 0; height: 100%; aspect-ratio: auto; }
+.plan-results .card-content { padding: .85rem 1rem; }
+.plan-results .card-title { margin: 0 0 .3rem; font-size: 1.2rem; }
+
+.plan-results .card-desc {
+  display: -webkit-box;
+  overflow: hidden;
+  margin: 0;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.plan-results .card-footer { align-items: center; margin-top: .55rem; }
+
+.plan-results .plan-result-link {
+  display: inline-flex;
+  align-items: center;
+  gap: .35rem;
+  min-height: 36px;
+  color: var(--dark-leaf);
+  font-weight: 700;
+  text-underline-offset: .2em;
+}
+
+.plan-results .plan-result-price { color: var(--muted); font-size: .85rem; }
+
+@media (max-width: 520px) {
+  .plan-dialog { width: calc(100% - 1rem); max-height: calc(100dvh - 1rem); }
+  .plan-results .place-card { grid-template-columns: minmax(0, 1fr); }
+  .plan-results .card-img { position: relative; height: auto; aspect-ratio: 2 / 1; }
+}

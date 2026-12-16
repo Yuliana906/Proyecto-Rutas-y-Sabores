@@ -21,7 +21,7 @@ export function Places({ featured = false }: { featured?: boolean }) {
   const places = useData<Establecimiento[]>(`/establecimientos?${params}`);
 
   return <>
-    {featured ? <div id="lugares" className="section-heading"><h2 id="lugares-titulo">Sabores y lugares para descubrir</h2><Link to="/establecimientos">Ver todos <span aria-hidden="true">→</span></Link></div>
+    {featured ? <div id="lugares" className="section-heading"><h2 id="lugares-titulo">Sabores y lugares para descubrir</h2></div>
       : <Title title="Establecimientos" description="Cafés de origen, cocina local y miradores en Santuario." image="ruta-sabores-tradicionales-de-santuario" />}
     <DataState query={categories}>{(items) => items.length ? <CategoryFilter categorias={items} categoriaSeleccionada={category} showIcons={featured}
       onSelectCategoria={(value) => { setCategory(value); setPage(1); }} /> : <p className="status">Aún no hay categorías.</p>}</DataState>
@@ -31,6 +31,7 @@ export function Places({ featured = false }: { featured?: boolean }) {
     <DataState query={places}>{(items) => <>
       {items.length ? <div className="places-grid">{items.map((place) => <PlaceCard key={place.id} place={place} />)}</div>
         : <p className="status">No encontramos establecimientos con estos filtros.</p>}
+      {featured && <Link to="/establecimientos">Ver todos <span aria-hidden="true">→</span></Link>}
       {!featured && <div className="actions">
         {page > 1 && <button className="secondary" onClick={() => setPage(page - 1)}>Anterior</button>}
         {items.length === 12 && <button className="secondary" onClick={() => setPage(page + 1)}>Siguiente</button>}
