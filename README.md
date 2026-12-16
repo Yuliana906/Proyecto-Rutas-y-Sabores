@@ -1,5 +1,9 @@
 # Sabores & Rutas Santuario
 
+**© 2026 Yurani Álvarez Gil. Todos los derechos reservados.**
+
+El código propio de Sabores & Rutas Santuario se publica para consulta. Para reutilizarlo, reproducirlo, modificarlo o distribuirlo se requiere autorización previa de su titular, salvo lo permitido por la ley.
+
 Plataforma web de gastronomía y turismo de Santuario (Risaralda): catálogo de establecimientos, menús, reseñas, reservas y rutas, con base de datos PostgreSQL en **Supabase** y un **dashboard analítico en Looker Studio** incrustado en la vista principal.
 
 ## Enlaces
